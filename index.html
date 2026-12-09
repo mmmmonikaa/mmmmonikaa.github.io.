@@ -39,8 +39,9 @@ h1{font-weight:700;font-size:var(--title-size);line-height:.98;letter-spacing:-.
 h1 .hand{font-size:1.04em;letter-spacing:0;margin-right:.08em}
 .sub{font-size:var(--sub-size);line-height:1.45;max-width:64ch;margin:12px 0 0}
 .sub b{font-weight:700}
-.socials{display:flex;gap:12px;margin-top:12px}
-.socials a{display:grid;place-items:center;width:26px;height:26px;margin:-6px}
+.sub-stats{margin-top:8px}
+.socials{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px}
+.socials a{display:inline-flex;align-items:center;gap:6px;min-height:26px;font-size:12px;font-weight:600}
 .socials a:hover{opacity:.65}
 .socials svg{width:14px;height:14px}
 .meta{display:flex;flex-wrap:wrap;gap:12px 56px;font-size:12px}
@@ -56,11 +57,18 @@ h1 .hand{font-size:1.04em;letter-spacing:0;margin-right:.08em}
 .media.tall{width:72%;margin-inline:auto}
 .media img,.media video{display:block;width:100%;height:100%;object-fit:cover}
 .gl .media img,.gl .media video{opacity:0}
-.lab{font-size:11px;color:var(--muted);margin-top:8px}
+.lab{font-size:11px;color:var(--muted);margin-top:8px;display:flex;justify-content:space-between;gap:12px}
+.lab .more{color:var(--soft)}
 .media.tall + .lab{width:72%;margin-inline:auto}
-.phead,.sticky{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.prow{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.ptitle{display:flex;align-items:center;gap:8px;min-width:0}
+.ptitle img{height:18px;width:auto;flex:none;display:block}
+.ptitle img.tile{border-radius:4px;box-shadow:0 0 0 1px rgba(255,255,255,.12)}
+.ptitle img.short{height:12px}
 .phead h2,.sticky h2{font-size:14px;font-weight:600;margin:0;line-height:1.2;color:var(--paper)}
-.phead p,.sticky p{font-size:12px;color:#a0a0a0;margin:0;text-align:right}
+.prow p{font-size:12px;color:#a0a0a0;margin:0;text-align:right}
+.pdesc{font-size:12px;line-height:1.5;color:#cfcfcf;margin:10px 0 0;max-width:52ch}
+.pstats{font-size:12px;font-weight:600;color:var(--paper);margin:8px 0 0;white-space:nowrap}
 .sticky{position:absolute;left:0;right:0;top:0;z-index:3;padding:4px 0 14px;background:var(--night);transition:opacity .25s;pointer-events:none}
 .sticky.hide{opacity:0}
 
@@ -70,7 +78,7 @@ h1 .hand{font-size:1.04em;letter-spacing:0;margin-right:.08em}
 .top button:hover{text-decoration:underline;text-underline-offset:3px}
 .idx{display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-size:11px}
 .idx .h{color:#868684;font-size:13px;margin-bottom:8px}
-.idx button{text-align:right;color:#8f8f8d;transition:color .25s;line-height:1.35}
+.idx button{white-space:nowrap;text-align:right;color:#8f8f8d;transition:color .25s;line-height:1.35}
 .idx button b{font-weight:600}
 .idx button.on{color:var(--soft)}
 .idx button.on b{color:var(--paper)}
@@ -105,6 +113,8 @@ h1 .hand{font-size:1.04em;letter-spacing:0;margin-right:.08em}
 .info-panel h3:first-child{margin-top:0}
 .info-panel p{font-size:15px;line-height:1.55;margin:0;max-width:52ch}
 .info-panel ul{list-style:none;padding:0;margin:0;font-size:15px;line-height:1.7}
+.way h4{font-size:15px;font-weight:600;margin:0 0 4px;color:var(--ink)}
+.way+.way{margin-top:18px}
 .info-panel .big{font-weight:700;font-size:clamp(32px,3.45vw,52px);line-height:.98;letter-spacing:-.03em;text-transform:uppercase;margin:0}
 .info-panel .big .hand{letter-spacing:0;font-size:1.04em}
 
@@ -166,11 +176,12 @@ h1 .hand{font-size:1.04em;letter-spacing:0;margin-right:.08em}
     <div>
       <p class="name">Mmmmonikaa</p>
       <h1><span class="hand">Stories</span> that<br>stop the scroll.</h1>
-      <p class="sub">London-based creator making cinematic films and iPhone-native content for brands. <b id="stat">15.9K</b> followers across TikTok, Instagram &amp; YouTube.</p>
+      <p class="sub">London-based creator making cinematic travel, lifestyle and app content for brands. From off-grid stays to everyday tools, I create scroll-stopping reels that feel real, not like ads.</p>
+      <p class="sub sub-stats"><b>5.4M</b> views on a single reel · <b id="stat">16.8K</b> followers across Instagram, TikTok &amp; YouTube</p>
       <nav class="socials" aria-label="Social profiles">
-        <a href="https://www.instagram.com/" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a>
-        <a href="https://www.tiktok.com/" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14.5 3h3c.2 1.9 1.6 3.4 3.5 3.6v3c-1.3 0-2.5-.4-3.5-1v6.2a5.8 5.8 0 1 1-5.8-5.8c.3 0 .6 0 .9.1v3.1a2.8 2.8 0 1 0 1.9 2.6V3z"/></svg></a>
-        <a href="https://www.youtube.com/" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 8.2c-.2-1.5-1-2.6-2.6-2.8C17.2 5 12 5 12 5s-5.2 0-7.4.4C3 5.6 2.2 6.7 2 8.2 1.8 9.4 1.8 12 1.8 12s0 2.6.2 3.8c.2 1.5 1 2.6 2.6 2.8C6.8 19 12 19 12 19s5.2 0 7.4-.4c1.6-.2 2.4-1.3 2.6-2.8.2-1.2.2-3.8.2-3.8s0-2.6-.2-3.8zM10 15.2V8.8l5.4 3.2L10 15.2z"/></svg></a>
+        <a href="https://www.instagram.com/mmmmonikaa/" target="_blank" rel="noopener" aria-label="Instagram: 15.8K followers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg><span>15.8K</span></a>
+        <a href="https://www.tiktok.com/@mmmmonikaa_" target="_blank" rel="noopener" aria-label="TikTok: 1K followers"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14.5 3h3c.2 1.9 1.6 3.4 3.5 3.6v3c-1.3 0-2.5-.4-3.5-1v6.2a5.8 5.8 0 1 1-5.8-5.8c.3 0 .6 0 .9.1v3.1a2.8 2.8 0 1 0 1.9 2.6V3z"/></svg><span>1K</span></a>
+        <a href="https://www.youtube.com/@mmmmonikaa" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 8.2c-.2-1.5-1-2.6-2.6-2.8C17.2 5 12 5 12 5s-5.2 0-7.4.4C3 5.6 2.2 6.7 2 8.2 1.8 9.4 1.8 12 1.8 12s0 2.6.2 3.8c.2 1.5 1 2.6 2.6 2.8C6.8 19 12 19 12 19s5.2 0 7.4-.4c1.6-.2 2.4-1.3 2.6-2.8.2-1.2.2-3.8.2-3.8s0-2.6-.2-3.8zM10 15.2V8.8l5.4 3.2L10 15.2z"/></svg></a>
       </nav>
     </div>
     <div class="meta">
@@ -184,11 +195,11 @@ h1 .hand{font-size:1.04em;letter-spacing:0;margin-right:.08em}
   <section class="col" id="col" aria-label="Work">
     <div class="track" id="track"></div>
     <canvas id="gl"></canvas>
-    <div class="sticky" id="sticky"><h2></h2><p></p></div>
+    <div class="sticky" id="sticky"><div class="prow"><div class="ptitle"><img alt="" hidden><h2></h2></div><p></p></div></div>
   </section>
 
   <aside class="right">
-    <div class="top"><button id="infoBtn">Info,</button><button id="contactBtn">Contact</button></div>
+    <div class="top"><button id="infoBtn">About me,</button><button id="contactBtn">Contact</button></div>
     <nav class="idx" id="idx" aria-label="Index"><span class="h">Index</span></nav>
     <div class="copy" data-mail="monikabcollab@gmail.com">© 2026</div>
   </aside>
@@ -200,15 +211,23 @@ h1 .hand{font-size:1.04em;letter-spacing:0;margin-right:.08em}
   <div class="thumbs" id="thumbs" aria-label="More from this project"></div>
 </div>
 
-<div class="ov info" id="info" role="dialog" aria-modal="true" aria-label="Info">
-  <div class="ovbar"><span>Info</span><button id="infoClose">Close ✕</button></div>
+<div class="ov info" id="info" role="dialog" aria-modal="true" aria-label="About me">
+  <div class="ovbar"><span>About me</span><button id="infoClose">Close ✕</button></div>
   <div class="info-panel">
-    <h3>About</h3>
-    <p>I'm Monika, a London-based content creator. I make two kinds of content: cinematic films that tell a brand's story, and iPhone-native content that feels organic on TikTok and Reels. Same eye for story, two different styles, depending on what your brand needs.</p>
+    <p>Monika here, a London-based content creator and UGC creator. My work comes in two styles: cinematic films that tell a brand's story, and iPhone-native content that feels organic on TikTok and Instagram Reels. Same eye for story, two different styles, depending on what your brand needs.</p>
+    <h3>Ways to work together</h3>
+    <div class="way">
+      <h4>On my channels</h4>
+      <p>Sponsored content shared with my community of 16.8K across TikTok, Instagram and YouTube. Best for travel, lifestyle, creative and productivity brands that fit naturally with my audience.</p>
+    </div>
+    <div class="way">
+      <h4>For your channels (UGC)</h4>
+      <p>Not quite the right fit for my audience? I can still create content for you to post on your own channels or use in paid ads. You get scroll-stopping videos and photos without needing a reach that matches your niche.</p>
+    </div>
     <h3>Services</h3>
-    <ul><li>Cinematic brand films</li><li>iPhone / UGC content</li><li>Organic social content</li><li>Photography</li></ul>
+    <ul><li>Cinematic brand films</li><li>UGC videos for brand channels and ads</li><li>Sponsored posts on my channels</li><li>Photography</li></ul>
     <h3>Brands I've worked with</h3>
-    <p>Unyoked · Klook · Mojo</p>
+    <p>Wispr Flow · Klook · Unyoked · Mojo</p>
   </div>
 </div>
 
@@ -240,19 +259,33 @@ h1 .hand{font-size:1.04em;letter-spacing:0;margin-right:.08em}
 <script>
 {
 const PROJECTS=[
-  {id:'unyoked',title:'Unyoked',sub:'Cinematic film + photography',tags:['Cinematic','Film','Photo'],items:[
-    {t:'film',src:'media/unyoked-film.mp4',poster:'media/unyoked-film-poster.jpg',w:540,h:816},
-    {t:'photo',src:'media/unyoked-aframe.jpg',w:1400,h:785},
-    {t:'photo',src:'media/unyoked-cabin.jpg',w:616,h:1101},
-    {t:'photo',src:'media/unyoked-forest.jpg',w:1400,h:627}]},
-  {id:'klook',title:'Klook',sub:'iPhone-native travel content',tags:['iPhone','UGC','Photo'],items:[
-    {t:'photo',src:'media/klook-dress.jpg',w:899,h:1172},
-    {t:'photo',src:'media/klook-picnic.jpg',w:864,h:423},
-    {t:'photo',src:'media/klook-hands.jpg',w:810,h:653}]},
-  {id:'mojo',title:'Mojo',sub:'Organic content · Cinematic video',tags:['Organic','Cinematic'],items:[
-    {t:'film',src:'media/mojo-film.mp4',poster:'media/mojo-film-poster.jpg',w:600,h:816},
-    {t:'photo',src:'media/mojo-phones.jpg',w:873,h:500},
-    {t:'photo',src:'media/mojo-river.jpg',w:870,h:488}]}
+  {id:'wispr-flow',title:'Wispr Flow',sub:'Reel · Cinematic app storytelling',tags:['Cinematic','Reel'],logo:{src:'media/logos/wispr-icon.png'},
+   desc:'A tool I use every day, shown the way it actually fits into my workflow. Made to feel natural rather than like an ad.',items:[
+    {t:'film',src:'media/wispr-flow.mp4',poster:'media/wispr-flow-poster.jpg',w:720,h:1280}]},
+  {id:'unyoked',title:'Unyoked',sub:'Reel + photography · Cinematic film',tags:['Cinematic','Reel','Photography'],logo:{src:'media/logos/unyoked-icon.png',cls:'tile'},
+   desc:"A reel and photo set from a stay in one of Unyoked's off-grid cabins, capturing what it feels like to switch off in nature.",items:[
+    {t:'film',src:'media/unyoked-main.mp4',poster:'media/unyoked-main-poster.jpg',w:1280,h:720},
+    {t:'film',src:'media/unyoked-reel-2.mp4',poster:'media/unyoked-reel-2-poster.jpg',w:720,h:1280},
+    {t:'photo',src:'media/unyoked-05.jpg',w:1600,h:1067},
+    {t:'photo',src:'media/unyoked-07.jpg',w:1067,h:1600},
+    {t:'photo',src:'media/unyoked-09.jpg',w:1600,h:1067},
+    {t:'photo',src:'media/unyoked-12.jpg',w:1067,h:1600},
+    {t:'photo',src:'media/unyoked-18.jpg',w:1067,h:1600},
+    {t:'photo',src:'media/unyoked-22.jpg',w:1067,h:1600},
+    {t:'photo',src:'media/unyoked-23.jpg',w:1600,h:1067},
+    {t:'photo',src:'media/unyoked-24.jpg',w:1600,h:1067}]},
+  {id:'klook',title:'Klook',sub:'Reel · iPhone-native travel content',tags:['iPhone','UGC'],logo:{src:'media/logos/klook-icon.svg'},
+   desc:'Solo travelling in Vietnam with experiences booked through Klook. This reel follows my day trip to Ha Long Bay from start to finish.',items:[
+    {t:'film',src:'media/klook.mp4',poster:'media/klook-poster.jpg',w:720,h:1280}]},
+  {id:'mojo',title:'Mojo',sub:'Reel · Organic cinematic content',tags:['Organic','Cinematic'],logo:{src:'media/logos/mojo-icon.svg',cls:'short'},
+   desc:'Mojo is an app for creating reels. Out of the series made with it, one went viral.',stats:'This reel: 5.4M views · 318K likes · 118K saves',items:[
+    {t:'film',src:'media/mojo.mp4',poster:'media/mojo-poster.jpg',w:720,h:1280},
+    {t:'film',src:'media/mojo-1.mp4',poster:'media/mojo-1-poster.jpg',w:1280,h:720},
+    {t:'film',src:'media/mojo-2.mp4',poster:'media/mojo-2-poster.jpg',w:720,h:1280},
+    {t:'film',src:'media/mojo-3.mp4',poster:'media/mojo-3-poster.jpg',w:720,h:1280}]},
+  {id:'beauty',title:'Beauty brands spec',idx:'Beauty',sub:'Cinematic product reel',tags:['Product','Reel'],
+   desc:'A collection of cinematic beauty shots showing my range: macro textures, sunlight and shadow play, reflections, and products filmed both in the studio and outdoors. Made to show how I bring skincare, fragrance and beauty products to life on camera.',items:[
+    {t:'film',src:'media/beauty.mp4',poster:'media/beauty-poster.jpg',w:720,h:1280}]}
 ];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const col=document.getElementById('col'),track=document.getElementById('track');
@@ -263,16 +296,24 @@ const flat=[];
 const blocks=[];
 PROJECTS.forEach((p,pi)=>{
   const head=document.createElement('div');head.className='blk phead';
-  const h2=document.createElement('h2');h2.textContent=p.title;
+  const row=document.createElement('div');row.className='prow';
+  const tt=document.createElement('div');tt.className='ptitle';
+  if(p.logo){const lg=new Image();lg.src=p.logo.src;lg.alt=`${p.title} logo`;lg.className=p.logo.cls||'';tt.append(lg);}
+  const h2=document.createElement('h2');h2.textContent=p.title;tt.append(h2);
   const ps=document.createElement('p');ps.textContent=p.sub;
-  head.append(h2,ps);track.append(head);
+  row.append(tt,ps);head.append(row);
+  if(p.desc){const d=document.createElement('p');d.className='pdesc';d.textContent=p.desc;head.append(d);}
+  if(p.stats){const st=document.createElement('p');st.className='pstats';st.textContent=p.stats;head.append(st);}
+  track.append(head);
   blocks.push({el:head,kind:'head',p:pi});
   p.items.forEach((it,ii)=>{
+    const fi=flat.length;flat.push({p:pi,it});
+    if(ii>0)return; // only the first piece (the cover) sits in the scroll; the rest live in the viewer
     const b=document.createElement('div');b.className='blk';
     const m=document.createElement('div');m.className='media'+(it.h>it.w?' tall':'');
     m.style.aspectRatio=it.w+'/'+it.h;
     m.tabIndex=0;m.setAttribute('role','button');
-    m.setAttribute('aria-label',`Open ${p.title} ${it.t}`);
+    m.setAttribute('aria-label',`Open ${p.title}: ${p.items.length} ${p.items.length===1?'piece':'pieces'}`);
     let src;
     if(it.t==='film'){
       src=document.createElement('video');
@@ -281,15 +322,16 @@ PROJECTS.forEach((p,pi)=>{
       src.src=it.src;
     }else{src=new Image();src.decoding='async';src.alt=`${p.title} photo`;src.src=it.src;}
     m.append(src);
-    const lab=document.createElement('div');lab.className='lab';lab.textContent=it.t==='film'?'Film':'Photo';
+    const lab=document.createElement('div');lab.className='lab';
+    const kind=document.createElement('span');kind.textContent=it.t==='film'?'Reel':'Photography';lab.append(kind);
+    if(p.items.length>1){const more=document.createElement('span');more.className='more';more.textContent=`View all ${p.items.length} →`;lab.append(more);}
     b.append(m,lab);track.append(b);
-    const fi=flat.length;flat.push({p:pi,it});
     m.addEventListener('click',()=>{if(!moved)openLB(fi)});
     m.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLB(fi)}});
     blocks.push({el:b,kind:'item',p:pi,media:m,src,it});
   });
   const btn=document.createElement('button');
-  const bb=document.createElement('b');bb.textContent=p.title;
+  const bb=document.createElement('b');bb.textContent=p.idx||p.title;
   btn.append(bb,document.createTextNode(' · '+p.tags.join(' ')));btn.addEventListener('click',()=>goTo(pi));
   idx.append(btn);p.btn=btn;
 });
@@ -409,7 +451,9 @@ function frame(now){
   const probe=wrap(cur+VH*.3);let a=0;
   PROJECTS.forEach((p,i)=>{if(probe>=p.start-14)a=i});
   if(a!==active){active=a;PROJECTS.forEach((p,i)=>p.btn.classList.toggle('on',i===a));
-    sticky.querySelector('h2').textContent=PROJECTS[a].title;sticky.querySelector('p').textContent=PROJECTS[a].sub;}
+    const P=PROJECTS[a],si=sticky.querySelector('img');
+    sticky.querySelector('h2').textContent=P.title;sticky.querySelector('.prow p').textContent=P.sub;
+    if(P.logo){si.src=P.logo.src;si.className=P.logo.cls||'';si.hidden=false}else{si.hidden=true}}
   let hide=false;
   blocks.forEach(b=>{if(b.kind==='head'&&b.vy>-60&&b.vy<VH*.45)hide=true});
   sticky.classList.toggle('hide',hide);
@@ -421,19 +465,20 @@ const lb=document.getElementById('lb'),stage=document.getElementById('lbStage'),
 let lbi=0;
 function openLB(i){
   lbi=(i+flat.length)%flat.length;const {p,it}=flat[lbi];const P=PROJECTS[p];
+  try{if(location.hash!=='#'+P.id)history.replaceState(null,'','#'+P.id)}catch(e){}
   stage.textContent='';
   let el;
   if(it.t==='film'){el=document.createElement('video');el.src=it.src;el.controls=true;el.autoplay=true;el.loop=true;el.playsInline=true;el.poster=it.poster}
   else{el=new Image();el.src=it.src;el.alt=`${P.title} photo`}
   stage.append(el);
-  const same=flat.filter(f=>f.p===p&&f.it.t===it.t);
-  cap.textContent=`${P.title} · ${it.t==='film'?'Film':'Photo'} ${same.indexOf(flat[lbi])+1}/${same.length}`;
+  const same=flat.filter(f=>f.p===p);
+  cap.textContent=`${P.title} · ${same.indexOf(flat[lbi])+1}/${same.length}`;
   const th=document.getElementById('thumbs');th.textContent='';
   flat.forEach((f,fi)=>{if(f.p!==p)return;
     const b=document.createElement('button');b.className=fi===lbi?'on':'';
     b.setAttribute('aria-label',`${P.title} ${f.it.t}`);
     const im=new Image();im.src=f.it.t==='film'?f.it.poster:f.it.src;im.alt='';b.append(im);
-    if(f.it.t==='film'){const t=document.createElement('i');t.textContent='▶ Film';b.append(t)}
+    if(f.it.t==='film'){const t=document.createElement('i');t.textContent='▶ Reel';b.append(t)}
     b.onclick=()=>openLB(fi);th.append(b);
   });
   lb.classList.add('open');paused=true;
@@ -491,7 +536,17 @@ document.documentElement.addEventListener('mouseleave',()=>dot.classList.remove(
 /* ---------- start ---------- */
 const ro=new ResizeObserver(()=>layout());ro.observe(col);
 blocks.forEach(b=>{if(b.src&&b.src.tagName==='IMG')b.src.addEventListener('load',layout)});
-layout();requestAnimationFrame(frame);
+/* ---------- direct links: page#unyoked, #wispr-flow, #klook, #mojo ---------- */
+function fromHash(){
+  const id=decodeURIComponent((location.hash||'').slice(1)).toLowerCase();
+  const pi=PROJECTS.findIndex(p=>p.id===id);
+  if(pi<0)return;
+  cur=target=prev=PROJECTS[pi].start-14; // land on the project without scrolling past everything
+  openLB(flat.findIndex(f=>f.p===pi));     // and open its work straight away
+}
+addEventListener('hashchange',fromHash);
+
+layout();fromHash();requestAnimationFrame(frame);
 }
 </script>
 </body>
