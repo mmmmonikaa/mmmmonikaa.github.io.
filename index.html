@@ -176,6 +176,7 @@ h1 .hand{font-size:1.04em;letter-spacing:0;margin-right:.08em}
   <section class="left">
     <div>
       <p class="name">Mmmmonikaa</p>
+      <div class="intro">
       <h1><span class="hand">Stories</span> that<br>stop the scroll.</h1>
       <p class="sub">London-based creator making cinematic travel, lifestyle and app content for brands. From off-grid stays to everyday tools, I create scroll-stopping reels that feel real, not like ads.</p>
       <p class="sub sub-stats"><b>5.4M</b> views on a single reel · <b id="stat">16.8K</b> followers across Instagram, TikTok &amp; YouTube</p>
@@ -359,10 +360,12 @@ let target=0,cur=0,prev=0,vel=0,warp=0,lastInput=-1e9,moved=false,paused=false;
 const AUTO=reduce?0:38; // px per second
 const wrap=v=>((v%H)+H)%H;
 function input(){lastInput=performance.now()}
-addEventListener('wheel',e=>{if(paused)return;e.preventDefault();target+=e.deltaY*(e.deltaMode?40:1);input()},{passive:false});
+const mob=matchMedia('(max-width:820px)');let acc=0;
+function dir(d){if(!mob.matches)return;acc=(Math.sign(d)===Math.sign(acc)?acc:0)+d;if(acc>30)document.body.classList.add('compact');else if(acc<-30)document.body.classList.remove('compact')}
+addEventListener('wheel',e=>{if(paused)return;e.preventDefault();target+=e.deltaY*(e.deltaMode?40:1);dir(e.deltaY);input()},{passive:false});
 let dragY=null,dragStart=0;
 col.addEventListener('pointerdown',e=>{if(paused)return;dragY=e.clientY;dragStart=e.clientY;moved=false;col.classList.add('drag');input()});
-addEventListener('pointermove',e=>{if(dragY===null)return;const d=dragY-e.clientY;dragY=e.clientY;target+=d*(e.pointerType==='touch'?1.6:1);if(Math.abs(e.clientY-dragStart)>6)moved=true;input()});
+addEventListener('pointermove',e=>{if(dragY===null)return;const d=dragY-e.clientY;dragY=e.clientY;dir(d);;target+=d*(e.pointerType==='touch'?1.6:1);if(Math.abs(e.clientY-dragStart)>6)moved=true;input()});
 addEventListener('pointerup',()=>{dragY=null;col.classList.remove('drag');setTimeout(()=>moved=false,0)});
 addEventListener('keydown',e=>{
   if(paused)return;
