@@ -176,7 +176,12 @@ h1 .hand{font-size:1.04em;letter-spacing:0;margin-right:.08em}
   <section class="left">
     <div>
       <p class="name">Mmmmonikaa</p>
-      <div class="intro">
+      <div class="intro">.intro{overflow:hidden;max-height:420px;transition:max-height .45s cubic-bezier(.65,0,.25,1),opacity .3s}
+  .left,.name,.right .top{transition:padding .4s,margin .4s,top .4s}
+  body.compact .left{padding-top:16px;padding-bottom:14px}
+  body.compact .intro{max-height:0;opacity:0}
+  body.compact .name{margin:0}
+  body.compact .right .top{top:16px}
       <h1><span class="hand">Stories</span> that<br>stop the scroll.</h1>
       <p class="sub">London-based creator making cinematic travel, lifestyle and app content for brands. From off-grid stays to everyday tools, I create scroll-stopping reels that feel real, not like ads.</p>
       <p class="sub sub-stats"><b>5.4M</b> views on a single reel · <b id="stat">16.8K</b> followers across Instagram, TikTok &amp; YouTube</p>
