@@ -151,7 +151,8 @@ h1 .hand{font-size:1.04em;letter-spacing:0;margin-right:.08em}
 @media (max-width:820px){
   .page{grid-template-columns:1fr;grid-template-rows:auto auto minmax(0,1fr) auto}
   .gap{display:none}
-  .left{padding:20px var(--pad) 18px}
+  .left{padding:20px var(--pad) 18px;touch-action:none}
+  .idx{touch-action:pan-x}
   .left .meta{display:none}
   .right{display:contents}
   .right .top{position:absolute;top:20px;right:var(--pad);z-index:4;color:var(--ink)}
@@ -378,7 +379,7 @@ const mob=matchMedia('(max-width:820px)');let acc=0;
 function dir(d){if(!mob.matches)return;acc=(Math.sign(d)===Math.sign(acc)?acc:0)+d;if(acc>8)document.body.classList.add('compact');else if(acc<-8)document.body.classList.remove('compact');hint.classList.add('gone')}
 addEventListener('wheel',e=>{if(paused)return;e.preventDefault();target+=e.deltaY*(e.deltaMode?40:1);dir(e.deltaY);input()},{passive:false});
 let dragY=null,dragStart=0;
-col.addEventListener('pointerdown',e=>{if(paused)return;dragY=e.clientY;dragStart=e.clientY;moved=false;col.classList.add('drag');input()});
+document.querySelector('.page').addEventListener('pointerdown',e=>{if(paused||(!mob.matches&&!col.contains(e.target)))return;dragY=e.clientY;dragStart=e.clientY;moved=false;col.classList.add('drag');input()});
 addEventListener('pointermove',e=>{if(dragY===null)return;const d=dragY-e.clientY;dragY=e.clientY;dir(d);target+=d*(e.pointerType==='touch'?1.6:1);if(Math.abs(e.clientY-dragStart)>6)moved=true;input()});
 addEventListener('pointerup',()=>{dragY=null;col.classList.remove('drag');setTimeout(()=>moved=false,0)});
 addEventListener('keydown',e=>{
