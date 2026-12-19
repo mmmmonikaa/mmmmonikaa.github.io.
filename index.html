@@ -57,6 +57,7 @@ h1 .hand{font-size:1.04em;letter-spacing:0;margin-right:.08em}
 .media.tall{width:72%;margin-inline:auto}
 .media img,.media video{display:block;width:100%;height:100%;object-fit:cover}
 .gl .media img,.gl .media video{opacity:0}
+.gl .media.hdr img,.gl .media.hdr video{opacity:1}
 .lab{font-size:11px;color:var(--muted);margin-top:8px;display:flex;justify-content:space-between;gap:12px}
 .lab .more{color:var(--soft)}
 .media.tall + .lab{width:72%;margin-inline:auto}
@@ -288,7 +289,7 @@ const PROJECTS=[
     {t:'film',src:'media/beauty.mp4',poster:'media/beauty-poster.jpg',w:720,h:1280}]},
   {id:'dji-mic-mini',title:'DJI Mic Mini 2S',idx:'DJI',sub:'Reel · Unboxing',tags:['Unboxing','Reel'],logo:{src:'media/dji-logo-white.png'},
    desc:'An overhead unboxing of the DJI Mic Mini 2S, revealing each piece in the box one by one on a clean, minimal setup.',items:[
-    {t:'film',src:'media/dji-mic-mini.mp4',poster:'media/dji-mic-mini-poster.jpg',w:720,h:1280}]}
+    {t:'film',src:'media/dji-mic-mini.mp4',poster:'media/dji-mic-mini-poster.jpg',w:720,h:1280,hdr:true}]}
 ];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const col=document.getElementById('col'),track=document.getElementById('track');
@@ -313,7 +314,7 @@ PROJECTS.forEach((p,pi)=>{
     const fi=flat.length;flat.push({p:pi,it});
     if(ii>0)return; // only the first piece (the cover) sits in the scroll; the rest live in the viewer
     const b=document.createElement('div');b.className='blk';
-    const m=document.createElement('div');m.className='media'+(it.h>it.w?' tall':'');
+    const m=document.createElement('div');m.className='media'+(it.h>it.w?' tall':'')+(it.hdr?' hdr':'');
     m.style.aspectRatio=it.w+'/'+it.h;
     m.tabIndex=0;m.setAttribute('role','button');
     m.setAttribute('aria-label',`Open ${p.title}: ${p.items.length} ${p.items.length===1?'piece':'pieces'}`);
@@ -440,7 +441,7 @@ function frame(now){
       if(vis&&b.src.paused&&!paused)b.src.play().catch(()=>{});
       if(!vis&&!b.src.paused)b.src.pause();
     }
-    if(!gl||!vis)continue;
+    if(!gl||!vis||b.it.hdr)continue;
     if(b.it.t==='film'&&b.src.readyState>=2){gl.bindTexture(gl.TEXTURE_2D,b.tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,b.src);b.ready=true}
     const mw=b.media.offsetWidth,mh=b.media.offsetHeight,mx=b.media.offsetLeft;
     gl.uniform4f(U.r,mx,y,mw,mh);
